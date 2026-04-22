@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI | Premium Model Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Nexus AI</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <label>Active Model</label>
+                    <div class="model-selector" id="modelSelector">
+                        <div class="model-option active" data-model="model1">
+                            <i data-lucide="cpu"></i>
+                            <span>Neural-7B</span>
+                        </div>
+                        <div class="model-option" data-model="model2">
+                            <i data-lucide="zap"></i>
+                            <span>Vortex-3B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <label>Configuration</label>
+                    <div class="input-group">
+                        <i data-lucide="link-2"></i>
+                        <input type="text" id="baseUrl" value="https://nonraiseable-aerogenic-neal.ngrok-free.dev" placeholder="API Base URL">
+                    </div>
+                    <div class="input-group" style="margin-top: 8px;">
+                        <i data-lucide="hash"></i>
+                        <input type="text" id="endpointPath" value="/generate" placeholder="Endpoint (e.g. /generate)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span id="statusText">System Ready</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1 id="currentModelName">Neural-7B</h1>
+                    <p>High-performance local inference</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="clearChat" title="Clear Chat">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                    <button class="icon-btn" id="settingsBtn">
+                        <i data-lucide="settings"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-screen">
+                    <div class="welcome-icon">✦</div>
+                    <h2>How can I assist you today?</h2>
+                    <p>Select a model and start a conversation with your Google Colab instance.</p>
+                </div>
+            </div>
+
+            <footer class="chat-footer">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="Ask anything..." rows="1"></textarea>
+                    <button id="sendBtn" class="send-btn">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+                <p class="disclaimer">Powered by Nexus Bridge & Ngrok</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
